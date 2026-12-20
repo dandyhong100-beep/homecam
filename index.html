@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>홈캠</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e6f7e">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eef2f4;--card:#fff;--tx:#14262e;--tx2:#5b6b73;--bd:rgba(20,38,46,.14);--ac:#0e6f7e;--onac:#fff;--rec:#d92d20;--vid:#cfd9de;--sub:#e1e9ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a1f;--card:#17262d;--tx:#e8f0f3;--tx2:#9db0b8;--bd:rgba(232,240,243,.16);--ac:#4cc3d4;--onac:#06222a;--rec:#ff6b5e;--vid:#22363f;--sub:#1f313a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6}
+.app{max-width:420px;margin:0 auto;padding:20px 18px 32px;min-height:100vh}
+h1{font-size:26px;margin:8px 0 4px;font-weight:700}
+h2{font-size:20px;margin:0;font-weight:700}
+p{margin:0}
+.sub{color:var(--tx2);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.big{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:18px;margin-top:12px}
+.big.main{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.big b{display:block;font-size:17px;font-weight:700}
+.big span{font-size:13px;opacity:.8}
+.big svg{flex:none}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.back{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:6px 12px;font-size:14px}
+.btn{width:100%;border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:12px;font-size:15px;font-weight:500;margin-top:10px}
+.btn.pri{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.btn[aria-pressed="true"]{background:var(--sub);border-color:var(--ac)}
+.video{position:relative;aspect-ratio:3/4;background:var(--vid);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--tx2);font-size:14px;text-align:center;padding:16px}
+.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;background:var(--card);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;z-index:2}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--rec);animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.clock{position:absolute;bottom:10px;right:10px;background:var(--card);border-radius:8px;padding:3px 10px;font-size:12px;font-variant-numeric:tabular-nums;z-index:2}
+.code{font-size:36px;font-weight:700;letter-spacing:4px;font-variant-numeric:tabular-nums;margin:2px 0 8px}
+.lbl{font-size:13px;color:var(--tx2);margin-top:14px}
+input[type=text]{width:100%;font:inherit;font-size:28px;letter-spacing:5px;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin-top:8px}
+.err{color:var(--rec);font-size:13px;min-height:20px;margin-top:6px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--bd);font-size:15px}
+.note{background:var(--sub);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--tx2);margin-top:16px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section id="s-home">
+<h1>홈캠</h1>
+<p class="sub">이 폰의 역할을 골라 주세요</p>
+<button class="big main" data-go="cam"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><div><b>이 폰을 카메라로 쓰기</b><span>충전기에 꽂아 세워 두세요</span></div></button>
+<button class="big" data-go="view"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><b>카메라 영상 보기</b><span>연결 코드로 카메라와 연결</span></div></button>
+<button class="btn" data-go="set" style="margin-top:20px">설정</button>
+<p class="note">두 폰 모두 이 주소로 접속한 뒤, 한쪽은 카메라로, 다른 쪽은 보기로 선택하세요.</p>
+</section>
+
+<section id="s-cam" hidden>
+<div class="top"><button class="back" data-go="home">뒤로</button><h2>카메라 폰</h2></div>
+<div class="video"><span class="tag"><i class="dot"></i>촬영 중</span><video id="pv" autoplay muted playsinline hidden></video><span id="pv-msg">카메라를 켜는 중입니다</span></div>
+<p class="lbl">연결 코드</p>
+<p class="code" id="code">연결 중…</p>
+<p class="sub" id="cstat" aria-live="polite">보는 폰에서 이 숫자 8자리를 입력하세요.</p>
+<button class="btn" data-go="home">촬영 중지</button>
+</section>
+
+<section id="s-view" hidden>
+<div class="top"><button class="back" data-go="home">뒤로</button><h2>영상 보기</h2></div>
+<div id="v-in">
+<p class="lbl" style="margin-top:0"><label for="vc">카메라 폰에 표시된 연결 코드</label></p>
+<input type="text" id="vc" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="0000 0000">
+<p class="err" id="verr" aria-live="polite" aria-atomic="true"></p>
+<button class="btn pri" id="vgo">연결하기</button>
+</div>
+<div id="v-live" hidden>
+<div class="video"><span class="tag"><i class="dot"></i><span id="v-state">연결 중…</span></span><video id="vv" autoplay playsinline muted></video><span class="clock" id="clk" hidden></span></div>
+<button class="btn" id="snd" aria-pressed="false">소리 켜기</button>
+<button class="btn" id="vend">연결 끊기</button>
+</div>
+</section>
+
+<section id="s-set" hidden>
+<div class="top"><button class="back" data-go="home">뒤로</button><h2>설정</h2></div>
+<div class="row"><label for="s3">카메라 화면 켜짐 유지</label><input type="checkbox" id="s3" checked></div>
+<p class="note">움직임 알림은 다음 단계에서 추가합니다.</p>
+</section>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+var SC=["home","cam","view","set"],stream=null,cpeer=null,vpeer=null,wl=null,viewers={},tmo=null,ck=null;
+function $(i){return document.getElementById(i)}
+function show(n){
+  SC.forEach(function(k){$("s-"+k).hidden=(k!==n)});
+  stopCam();stopView();
+  if(n==="cam")startCam();
+  if(n==="view")resetView();
+  window.scrollTo(0,0);
+}
+function keepOn(){try{return localStorage.getItem("keepOn")!=="0"}catch(e){return true}}
+function wake(){
+  if(!keepOn()||!navigator.wakeLock)return;
+  navigator.wakeLock.request("screen").then(function(l){wl=l}).catch(function(){});
+}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&stream)wake()});
+function startCam(){
+  $("code").textContent="연결 중…";
+  $("pv").hidden=true;$("pv-msg").hidden=false;$("pv-msg").textContent="카메라를 켜는 중입니다";
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("pv-msg").textContent="이 주소는 https로 열어야 카메라를 쓸 수 있습니다";return}
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:960},height:{ideal:720},frameRate:{ideal:15}},audio:true}).then(function(s){
+    stream=s;$("pv").srcObject=s;$("pv").hidden=false;$("pv-msg").hidden=true;
+    openPeer(0);wake();
+  }).catch(function(){
+    $("pv-msg").textContent="카메라와 마이크 권한을 허용해 주세요. 주소창 왼쪽 자물쇠 버튼에서 바꿀 수 있습니다.";
+  });
+}
+function count(){
+  var n=Object.keys(viewers).length;
+  $("cstat").textContent=n?("보는 폰 "+n+"대 연결됨"):"보는 폰에서 이 숫자 8자리를 입력하세요.";
+}
+function openPeer(n){
+  var c=String(Math.floor(10000000+Math.random()*90000000));
+  var p=new Peer("hc"+c);cpeer=p;
+  p.on("open",function(){$("code").textContent=c.slice(0,4)+" "+c.slice(4);count()});
+  p.on("error",function(e){
+    if(e.type==="unavailable-id"&&n<5){p.destroy();openPeer(n+1)}
+    else{$("cstat").textContent="서버 연결에 문제가 있습니다 ("+e.type+"). 뒤로 갔다가 다시 시도하세요."}
+  });
+  p.on("disconnected",function(){try{p.reconnect()}catch(x){}});
+  p.on("connection",function(conn){
+    conn.on("open",function(){
+      var call=p.call(conn.peer,stream);
+      viewers[conn.peer]=call;count();
+      var off=function(){try{call.close()}catch(x){}delete viewers[conn.peer];count()};
+      conn.on("close",off);conn.on("error",off);call.on("close",function(){delete viewers[conn.peer];count()});
+    });
+  });
+}
+function stopCam(){
+  if(cpeer){try{cpeer.destroy()}catch(e){}cpeer=null}
+  viewers={};
+  if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+  $("pv").srcObject=null;
+  if(wl){try{wl.release()}catch(e){}wl=null}
+}
+function resetView(){
+  $("v-in").hidden=false;$("v-live").hidden=true;
+  $("vc").value="";$("verr").textContent="";
+}
+function stopView(){
+  clearTimeout(tmo);clearInterval(ck);
+  if(vpeer){try{vpeer.destroy()}catch(e){}vpeer=null}
+  $("vv").srcObject=null;$("clk").hidden=true;
+}
+function fail(msg){stopView();resetView();$("verr").textContent=msg}
+$("vc").addEventListener("input",function(e){
+  var d=e.target.value.replace(/\D/g,"").slice(0,8);
+  e.target.value=d.length>4?d.slice(0,4)+" "+d.slice(4):d;
+  $("verr").textContent="";
+});
+$("vgo").addEventListener("click",function(){
+  var code=$("vc").value.replace(/\D/g,"");
+  if(code.length!==8){$("verr").textContent="8자리 숫자를 입력하세요";return}
+  $("v-in").hidden=true;$("v-live").hidden=false;
+  $("v-state").textContent="연결 중…";
+  var p=new Peer();vpeer=p;
+  tmo=setTimeout(function(){fail("연결하지 못했습니다. 코드와 카메라 폰 상태를 확인하세요.")},20000);
+  p.on("open",function(){p.connect("hc"+code)});
+  p.on("call",function(call){
+    call.answer();
+    call.on("stream",function(s){
+      clearTimeout(tmo);
+      var v=$("vv");v.srcObject=s;v.play().catch(function(){});
+      $("v-state").textContent="실시간";
+      var clk=$("clk");clk.hidden=false;
+      function t(){clk.textContent=new Date().toLocaleTimeString("ko-KR")}
+      t();clearInterval(ck);ck=setInterval(t,1000);
+    });
+    call.on("close",function(){fail("카메라 폰과 연결이 끊겼습니다.")});
+  });
+  p.on("error",function(e){
+    if(e.type==="peer-unavailable")fail("이 코드의 카메라를 찾을 수 없습니다. 코드를 다시 확인하세요.");
+    else fail("연결 오류가 났습니다 ("+e.type+"). 다시 시도하세요.");
+  });
+});
+$("vend").addEventListener("click",function(){stopView();resetView()});
+$("snd").addEventListener("click",function(){
+  var b=$("snd"),on=b.getAttribute("aria-pressed")!=="true";
+  b.setAttribute("aria-pressed",String(on));
+  $("vv").muted=!on;
+  b.textContent=on?"소리 끄기":"소리 켜기";
+});
+$("s3").checked=keepOn();
+$("s3").addEventListener("change",function(e){try{localStorage.setItem("keepOn",e.target.checked?"1":"0")}catch(x){}});
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.go)})});
+</script>
+</body>
+</html>
